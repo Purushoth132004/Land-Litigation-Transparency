@@ -1,0 +1,42 @@
+### Check server
+GET http://localhost:5000/
+
+### Search land litigation
+GET http://localhost:5000/api/search?village=Perungudi&survey=245/3A
+
+### Add new case
+POST http://localhost:5000/api/admin/add-case
+Content-Type: application/json
+
+{
+  "case_number": "OS 555/2024",
+  "court": "District Court Chennai",
+  "case_type": "Civil",
+  "status": "Pending",
+  "parties": "Arun vs Kumar",
+  "filed_date": "2024-04-11"
+}
+
+### Map case to land
+POST http://localhost:5000/api/admin/map-case-land
+Content-Type: application/json
+
+{
+  "case_id": 1,
+  "land_parcel_id": 1
+}
+
+POST http://localhost:5000/api/admin/add-land
+Content-Type: application/json
+
+{
+ "village_id": 1,
+ "survey_number": "245/3C",
+ "area": 1400
+}
+
+GET http://localhost:5000/api/villages
+
+GET http://localhost:5000/api/land/1
+
+GET http://localhost:5000/api/land-litigation?village=Perungudi&survey=245/3A
